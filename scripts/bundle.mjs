@@ -2,6 +2,7 @@
 // Like the official piece packages, it is a single CommonJS bundle with no runtime dependencies.
 import { build } from 'esbuild';
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,9 +22,16 @@ await build({
   target: 'node18',
   format: 'cjs',
   minify: true,
+  // Activepieces finds the piece export by `constructor.name === 'Piece'`, so class names must survive minification.
+  keepNames: true,
   legalComments: 'none',
   logLevel: 'warning',
 });
+
+const bundled = createRequire(import.meta.url)(join(out, 'src/index.js'));
+if (!Object.values(bundled).some((e) => e?.constructor?.name === 'Piece')) {
+  throw new Error('dist-npm/src/index.js does not export a Piece instance that Activepieces can find.');
+}
 
 const pkg = {
   name: rootPkg.name,
