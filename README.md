@@ -2,7 +2,7 @@
 
 Activepieces integration for the OpenData Best structured public web data API: search the source
 catalog and collect rows (one row per product, listing, job or company) inside your flows. Each
-delivered row is billed to your OpenData Best AI wallet.
+delivered row is billed to your OpenData balance.
 
 ## Install
 

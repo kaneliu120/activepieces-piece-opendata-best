@@ -12,7 +12,7 @@ hotel rates, job postings and business directory records, one entity per row.
 | Describe Source | Endpoints, JSON input schema, row price and row limits of one source (free) |
 | Collect Rows | Collect rows from one endpoint, billed per delivered row (up to 20 rows per call) |
 | Get Job Results | Read more rows when Collect Rows returns `done: false` |
-| Get Account Usage | AI wallet balance and recent usage |
+| Get Account Usage | OpenData balance and recent usage |
 
 ## Connection
 
@@ -28,7 +28,7 @@ Create an API key on the [OpenData Best API keys page](https://shop.opendata.bes
 
 ## Pricing
 
-Each delivered row is charged to your prepaid OpenData Best AI wallet at the price shown in the
+Each delivered row is charged to your prepaid OpenData balance at the price shown in the
 catalog. Zero-row results, input errors, source errors and timeouts are never charged. If a job
-stops partway, you pay only for the rows already delivered. The AI wallet is separate from the
-shop balance used for data file orders.
+stops partway, you pay only for the rows already delivered. The same balance pays for data file
+orders in the shop; top it up on the [Balance page](https://shop.opendata.best/pages/account/balance).
