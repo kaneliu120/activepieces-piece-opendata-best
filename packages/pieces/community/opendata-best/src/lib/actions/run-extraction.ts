@@ -2,6 +2,9 @@ import { createAction, Property } from '@activepieces/pieces-framework';
 import { openDataBestAuth } from '../auth';
 import { callTool, parseArguments } from '../common/client';
 
+// The service delivers at most 20 rows per source in one call.
+export const MAX_ROWS_PER_CALL = 20;
+
 export const runExtraction = createAction({
   auth: openDataBestAuth,
   name: 'run_extraction',
@@ -10,7 +13,7 @@ export const runExtraction = createAction({
   props: {
     site: Property.ShortText({
       displayName: 'Site',
-      description: 'Site id, for example "amazon-com". Use Search Sources to find it.',
+      description: 'Source slug (the "site" field returned by Search Sources).',
       required: true,
     }),
     endpoint: Property.ShortText({
@@ -27,13 +30,13 @@ export const runExtraction = createAction({
     }),
     maxResults: Property.Number({
       displayName: 'Max Rows',
-      description: 'Maximum rows to deliver and bill for each input (1-100).',
+      description: 'Maximum rows to deliver and bill (1-20 per call). Zero-row results are not charged.',
       required: false,
       defaultValue: 10,
     }),
   },
   async run({ auth, propsValue }) {
-    const maxResults = Math.max(1, Math.min(Number(propsValue.maxResults ?? 10), 100));
+    const maxResults = Math.max(1, Math.min(Number(propsValue.maxResults ?? 10), MAX_ROWS_PER_CALL));
     return callTool(auth, 'run_extraction', {
       site: propsValue.site.trim(),
       endpoint: propsValue.endpoint.trim(),

@@ -10,7 +10,7 @@ export const searchSources = createAction({
   props: {
     query: Property.ShortText({
       displayName: 'Query',
-      description: 'Words describing the data you need, for example "amazon prices" or "jobs in germany". Leave empty to list sources.',
+      description: 'A category or source word, for example "jobs", "hotels" or "real estate". Leave empty to list all sources.',
       required: false,
     }),
     category: Property.ShortText({

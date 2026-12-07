@@ -10,7 +10,7 @@ export const describeSource = createAction({
   props: {
     site: Property.ShortText({
       displayName: 'Site',
-      description: 'Site id from Search Sources, for example "amazon-com", "indeed-com" or "zillow-com".',
+      description: 'Source slug returned by Search Sources (the "site" field).',
       required: true,
     }),
   },

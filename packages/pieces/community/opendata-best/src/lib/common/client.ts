@@ -88,7 +88,7 @@ export async function callTool(apiKey: ApiKeyValue, name: string, args: JsonReco
   } catch (e) {
     const status = (e as { response?: { status?: number } }).response?.status;
     if (status === 401 || status === 403) {
-      throw new OpenDataError('OpenData Best rejected the API key. Check it or create a new one at ai.opendata.best.', 'authentication_required');
+      throw new OpenDataError('OpenData Best rejected the API key. Check it or create a new one at https://shop.opendata.best/pages/account/ai.', 'authentication_required');
     }
     if (status === 429) {
       throw new OpenDataError('OpenData Best rate limit reached. Wait a moment and retry.', 'rate_limited', true);

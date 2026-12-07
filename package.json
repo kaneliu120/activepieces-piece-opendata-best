@@ -1,16 +1,26 @@
 {
   "name": "activepieces-piece-opendata-best",
+  "version": "0.1.0",
   "private": true,
-  "description": "Standalone build and test harness for the OpenData Best Activepieces piece",
+  "description": "OpenData Best piece for Activepieces: structured public web data, billed per delivered row",
+  "license": "MIT",
+  "homepage": "https://shop.opendata.best",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaneliu120/activepieces-piece-opendata-best.git"
+  },
+  "keywords": ["activepieces", "activepieces-piece", "public web data", "workflow automation"],
   "scripts": {
     "build": "tsc -p tsconfig.standalone.json",
     "test": "vitest run --config vitest.standalone.config.ts",
-    "test:live": "OPENDATA_LIVE=1 vitest run --config vitest.standalone.config.ts"
+    "test:live": "OPENDATA_LIVE=1 vitest run --config vitest.standalone.config.ts",
+    "bundle": "node scripts/bundle.mjs"
   },
   "devDependencies": {
     "@activepieces/pieces-common": "0.12.5",
     "@activepieces/pieces-framework": "0.32.0",
     "@types/node": "^20.17.0",
+    "esbuild": "^0.25.0",
     "typescript": "^5.6.3",
     "vitest": "^3.2.4"
   }

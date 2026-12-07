@@ -10,9 +10,9 @@ export { openDataBestAuth };
 
 export const opendataBest = createPiece({
   displayName: 'OpenData Best',
-  description: 'Structured Public Web Data API: rows from 100+ public websites (e-commerce, jobs, real estate, travel, local businesses, B2B suppliers).',
+  description: 'Structured public web data API: rows from public websites (e-commerce, jobs, real estate, travel, local businesses, B2B suppliers), billed per delivered row.',
   minimumSupportedRelease: '0.36.1',
-  logoUrl: 'https://cdn.activepieces.com/pieces/opendata-best.png',
+  logoUrl: 'https://raw.githubusercontent.com/kaneliu120/activepieces-piece-opendata-best/main/assets/logo.png',
   authors: ['kaneliu120'],
   auth: openDataBestAuth,
   actions: [searchSources, describeSource, runExtraction, getJobResults, getAccountUsage],
