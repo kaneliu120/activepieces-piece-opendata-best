@@ -39,7 +39,7 @@ export function parseRpcBody(body: unknown): JsonRecord {
     try {
       last = JSON.parse(text) as JsonRecord;
     } catch {
-      throw new OpenDataError('OpenData Best returned a response that is not JSON.', 'bad_response', true);
+      throw new OpenDataError('OpenData Shop returned a response that is not JSON.', 'bad_response', true);
     }
   }
   return last;
@@ -61,7 +61,7 @@ function toolPayload(result: JsonRecord): unknown {
 }
 
 /**
- * Calls one OpenData Best MCP tool over JSON-RPC. Without an API key the keyless catalog
+ * Calls one OpenData Shop MCP tool over JSON-RPC. Without an API key the keyless catalog
  * endpoint is used, which serves search_sources and describe_source only.
  */
 export type ApiKeyValue = string | { secret_text?: string } | undefined;
@@ -88,12 +88,12 @@ export async function callTool(apiKey: ApiKeyValue, name: string, args: JsonReco
   } catch (e) {
     const status = (e as { response?: { status?: number } }).response?.status;
     if (status === 401 || status === 403) {
-      throw new OpenDataError('OpenData Best rejected the API key. Check it or create a new one at https://shop.opendata.best/pages/account/ai.', 'authentication_required');
+      throw new OpenDataError('OpenData Shop rejected the API key. Check it or create a new one at https://shop.opendata.best/pages/account/ai.', 'authentication_required');
     }
     if (status === 429) {
-      throw new OpenDataError('OpenData Best rate limit reached. Wait a moment and retry.', 'rate_limited', true);
+      throw new OpenDataError('OpenData Shop rate limit reached. Wait a moment and retry.', 'rate_limited', true);
     }
-    throw new OpenDataError(`Could not reach OpenData Best${status ? ` (HTTP ${status})` : ''}.`, 'network_error', true);
+    throw new OpenDataError(`Could not reach OpenData Shop${status ? ` (HTTP ${status})` : ''}.`, 'network_error', true);
   }
 
   const msg = parseRpcBody(response.body);

@@ -2,7 +2,7 @@
   "name": "activepieces-piece-opendata-best",
   "version": "0.1.0",
   "private": true,
-  "description": "OpenData Best piece for Activepieces: structured public web data, billed per delivered row",
+  "description": "OpenData Shop piece for Activepieces: structured public web data, billed per delivered row",
   "license": "MIT",
   "homepage": "https://shop.opendata.best",
   "repository": {

@@ -2,7 +2,7 @@ import { PieceAuth } from '@activepieces/pieces-framework';
 import { callTool } from './common/client';
 
 const markdownDescription = `
-1. Sign in or create an account on the [OpenData Best API keys page](https://shop.opendata.best/pages/account/ai).
+1. Sign in or create an account on the [OpenData Shop API keys page](https://shop.opendata.best/pages/account/ai).
 2. Create a key (it starts with \`odk_\`).
 3. Paste the key here. Rows you collect are billed to this account per delivered row.
 `;
