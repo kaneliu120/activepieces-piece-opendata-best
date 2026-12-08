@@ -1,6 +1,6 @@
-# OpenData Best
+# OpenData Shop
 
-OpenData Best is a structured public web data API. This piece lets Activepieces flows find a data
+OpenData Shop is a structured public web data API. This piece lets Activepieces flows find a data
 source in the catalog and collect rows from it: product prices, marketplace and property listings,
 hotel rates, job postings and business directory records, one entity per row.
 
@@ -16,7 +16,7 @@ hotel rates, job postings and business directory records, one entity per row.
 
 ## Connection
 
-Create an API key on the [OpenData Best API keys page](https://shop.opendata.best/pages/account/ai)
+Create an API key on the [OpenData Shop API keys page](https://shop.opendata.best/pages/account/ai)
 (it starts with `odk_`) and paste it into the connection.
 
 ## Example

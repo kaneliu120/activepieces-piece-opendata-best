@@ -1,6 +1,6 @@
-# Activepieces piece: OpenData Best
+# Activepieces piece: OpenData Shop
 
-Activepieces integration for the OpenData Best structured public web data API: search the source
+Activepieces integration for the OpenData Shop structured public web data API: search the source
 catalog and collect rows (one row per product, listing, job or company) inside your flows. Each
 delivered row is billed to your OpenData balance.
 
@@ -13,7 +13,7 @@ In Activepieces, open **Settings → My Pieces → Install Piece**, choose npm a
 Activepieces and on plans that allow custom pieces.
 
 Then create an API key (`odk_...`) on the
-[OpenData Best API keys page](https://shop.opendata.best/pages/account/ai) and paste it into the
+[OpenData Shop API keys page](https://shop.opendata.best/pages/account/ai) and paste it into the
 connection.
 
 ## Actions
